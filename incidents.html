@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Incidents — TransportOps</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .incident-list { display:flex; flex-direction:column; gap:12px; }
+  .incident-card {
+    background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px 20px;
+    display:flex; gap:16px; align-items:flex-start; transition:border-color .2s;
+    cursor:pointer;
+  }
+  .incident-card:hover { border-color:var(--border2); }
+  .incident-card.critical { border-left:3px solid var(--red); }
+  .incident-card.warning { border-left:3px solid var(--warn); }
+  .incident-card.info { border-left:3px solid var(--accent3); }
+  .incident-card.resolved { border-left:3px solid var(--green); opacity:.7; }
+  .inc-icon { font-size:22px; flex-shrink:0; margin-top:2px; }
+  .inc-body { flex:1; }
+  .inc-head { display:flex; align-items:center; gap:10px; margin-bottom:5px; flex-wrap:wrap; }
+  .inc-title { font-weight:600; font-size:14px; }
+  .inc-meta { font-size:11px; color:var(--muted); }
+  .inc-desc { font-size:12px; color:var(--muted); line-height:1.5; }
+  .inc-tags { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+  .inc-tag { font-size:10px; padding:2px 8px; border-radius:5px; background:var(--surface2); color:var(--muted); border:1px solid var(--border); }
+  .inc-actions { display:flex; gap:6px; align-items:center; }
+  .stats-top { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:20px; }
+  .stat-mini { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
+  .stat-mini-label { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+  .stat-mini-val { font-family:'Bebas Neue'; font-size:32px; }
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="s-logo-icon">🚛</div>
+    <div class="s-logo-text">
+      <span class="s-name">TransportOps</span>
+      <span class="s-sub">v2.4.1</span>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle">‹</button>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Principal</div>
+    <a href="index.html" class="nav-item"><span class="nav-icon">⚡</span><span class="nav-label">Vue d'ensemble</span></a>
+    <a href="tournees.html" class="nav-item"><span class="nav-icon">🗺️</span><span class="nav-label">Tournées</span><span class="nav-badge">6</span></a>
+    <a href="flotte.html" class="nav-item"><span class="nav-icon">🚗</span><span class="nav-label">Flotte</span></a>
+    <a href="incidents.html" class="nav-item active"><span class="nav-icon">⚠️</span><span class="nav-label">Incidents</span><span class="nav-badge red">2</span></a>
+    <div class="nav-section-label">Analyse</div>
+    <a href="regions.html" class="nav-item"><span class="nav-icon">📍</span><span class="nav-label">Régions</span></a>
+    <a href="#" class="nav-item"><span class="nav-icon">📈</span><span class="nav-label">Performances</span></a>
+    <a href="#" class="nav-item"><span class="nav-icon">🌿</span><span class="nav-label">Écologie</span></a>
+    <div class="nav-section-label">Config</div>
+    <a href="#" class="nav-item"><span class="nav-icon">⚙️</span><span class="nav-label">Paramètres</span></a>
+    <a href="#" class="nav-item"><span class="nav-icon">👤</span><span class="nav-label">Mon compte</span></a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="live-dot-wrap"><div class="live-dot"></div> Données en direct</div>
+    <div class="sidebar-date" id="sidebarDate"></div>
+  </div>
+</aside>
+
+<main class="main-content" id="mainContent">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <div class="breadcrumb">
+        <span class="bc-root">TransportOps</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-current">Incidents</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="icon-btn">🔔<span class="notif-dot"></span></button>
+      <div class="avatar">MD</div>
+    </div>
+  </header>
+
+  <div class="page">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">Incidents</h2>
+        <p class="page-sub">2 incidents critiques en cours de traitement</p>
+      </div>
+      <div class="page-header-actions">
+        <button class="btn-outline">📋 Historique</button>
+        <button class="btn-primary">+ Signaler</button>
+      </div>
+    </div>
+
+    <div class="stats-top">
+      <div class="stat-mini"><div class="stat-mini-label">Critiques</div><div class="stat-mini-val" style="color:var(--red)">2</div></div>
+      <div class="stat-mini"><div class="stat-mini-label">Avertissements</div><div class="stat-mini-val" style="color:var(--warn)">4</div></div>
+      <div class="stat-mini"><div class="stat-mini-label">Informatifs</div><div class="stat-mini-val" style="color:var(--accent3)">2</div></div>
+      <div class="stat-mini"><div class="stat-mini-label">Résolus (7j)</div><div class="stat-mini-val" style="color:var(--green)">18</div></div>
+    </div>
+
+    <div class="incident-list">
+
+      <div class="incident-card critical">
+        <div class="inc-icon">🚨</div>
+        <div class="inc-body">
+          <div class="inc-head">
+            <span class="inc-title">Tournée T-2845 bloquée — Normandie</span>
+            <span class="pill pill-red">Critique</span>
+            <span class="inc-meta">Il y a 32 min</span>
+          </div>
+          <div class="inc-desc">Accident sur l'A13 au niveau du pont de Tancarville. Le véhicule PL-76-008 est immobilisé. 12 livraisons non effectuées. Réaffectation en cours vers T-2851.</div>
+          <div class="inc-tags">
+            <span class="inc-tag">T-2845</span>
+            <span class="inc-tag">PL-76-008</span>
+            <span class="inc-tag">C. Moreau</span>
+            <span class="inc-tag">A13 — A.13.4</span>
+          </div>
+        </div>
+        <div class="inc-actions">
+          <button class="btn-outline" style="font-size:11px;padding:6px 12px;">📍 Localiser</button>
+          <button class="btn-primary" style="font-size:11px;padding:6px 12px;">Traiter</button>
+        </div>
+      </div>
+
+      <div class="incident-card critical">
+        <div class="inc-icon">🔧</div>
+        <div class="inc-body">
+          <div class="inc-head">
+            <span class="inc-title">Panne moteur — PL-31-221 (Toulouse)</span>
+            <span class="pill pill-red">Critique</span>
+            <span class="inc-meta">Il y a 2h14</span>
+          </div>
+          <div class="inc-desc">Panne moteur signalée par le conducteur R. Girard sur la rocade de Toulouse. Dépanneuse envoyée (ETA 45 min). Véhicule en attente sur l'aire de repos Garonnelle.</div>
+          <div class="inc-tags">
+            <span class="inc-tag">PL-31-221</span>
+            <span class="inc-tag">R. Girard</span>
+            <span class="inc-tag">Toulouse</span>
+            <span class="inc-tag">Moteur</span>
+          </div>
+        </div>
+        <div class="inc-actions">
+          <button class="btn-outline" style="font-size:11px;padding:6px 12px;">📍 Localiser</button>
+          <button class="btn-primary" style="font-size:11px;padding:6px 12px;">Traiter</button>
+        </div>
+      </div>
+
+      <div class="incident-card warning">
+        <div class="inc-icon">⏰</div>
+        <div class="inc-body">
+          <div class="inc-head">
+            <span class="inc-title">Retard important — Tournée T-2843</span>
+            <span class="pill pill-yellow">Avertissement</span>
+            <span class="inc-meta">Il y a 1h05</span>
+          </div>
+          <div class="inc-desc">La tournée T-2843 accuse un retard de +1h sur le planning initial en raison d'une congestion sur l'A8. 6 livraisons restantes. Contact client effectué pour 3 destinataires.</div>
+          <div class="inc-tags">
+            <span class="inc-tag">T-2843</span><span class="inc-tag">P. Martin</span><span class="inc-tag">PACA</span>
+          </div>
+        </div>
+        <div class="inc-actions">
+          <button class="btn-outline" style="font-size:11px;padding:6px 12px;">Voir</button>
+        </div>
+      </div>
+
+      <div class="incident-card warning">
+        <div class="inc-icon">⛽</div>
+        <div class="inc-body">
+          <div class="inc-head">
+            <span class="inc-title">Niveau carburant bas — PL-13-055</span>
+            <span class="pill pill-yellow">Avertissement</span>
+            <span class="inc-meta">Il y a 45 min</span>
+          </div>
+          <div class="inc-desc">Niveau carburant à 28%. Station Total identifiée à 12 km sur l'itinéraire. Arrêt programmé automatiquement à 14:30.</div>
+          <div class="inc-tags">
+            <span class="inc-tag">PL-13-055</span><span class="inc-tag">P. Martin</span>
+          </div>
+        </div>
+        <div class="inc-actions">
+          <button class="btn-outline" style="font-size:11px;padding:6px 12px;">Voir</button>
+        </div>
+      </div>
+
+      <div class="incident-card info">
+        <div class="inc-icon">ℹ️</div>
+        <div class="inc-body">
+          <div class="inc-head">
+            <span class="inc-title">Révision imminente — PL-13-055</span>
+            <span class="pill pill-blue">Info</span>
+            <span class="inc-meta">Il y a 3h</span>
+          </div>
+          <div class="inc-desc">Le véhicule PL-13-055 approche de l'échéance de révision (450 km restants). Planifier un passage atelier dans les 5 prochains jours.</div>
+          <div class="inc-tags">
+            <span class="inc-tag">PL-13-055</span><span class="inc-tag">Maintenance préventive</span>
+          </div>
+        </div>
+        <div class="inc-actions">
+          <button class="btn-outline" style="font-size:11px;padding:6px 12px;">Planifier</button>
+        </div>
+      </div>
+
+      <div class="incident-card resolved">
+        <div class="inc-icon">✅</div>
+        <div class="inc-body">
+          <div class="inc-head">
+            <span class="inc-title">Accident de livraison — Paris 11e</span>
+            <span class="pill pill-green">Résolu</span>
+            <span class="inc-meta">Résolu à 11:30</span>
+          </div>
+          <div class="inc-desc">Chute de colis lors du chargement. Produit endommagé remplacé et livraison replanifiée. Rapport d'incident transmis à l'assurance.</div>
+          <div class="inc-tags">
+            <span class="inc-tag">T-2838</span><span class="inc-tag">Île-de-France</span><span class="inc-tag">Assurance</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

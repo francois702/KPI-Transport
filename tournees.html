@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tournées — TransportOps</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .search-bar { display:flex; gap:10px; margin-bottom:20px; align-items:center; }
+  .search-input {
+    flex:1; background:var(--surface); border:1px solid var(--border); border-radius:9px;
+    padding:9px 14px; color:var(--text); font-family:'DM Sans'; font-size:13px;
+    outline:none; transition:border-color .2s;
+  }
+  .search-input:focus { border-color:var(--accent); }
+  .search-input::placeholder { color:var(--muted); }
+  .filter-group { display:flex; gap:6px; }
+  .filter-chip {
+    padding:7px 14px; border-radius:8px; font-size:12px; font-weight:500;
+    border:1px solid var(--border); background:var(--surface); color:var(--muted); cursor:pointer;
+    transition:all .2s; font-family:'DM Sans';
+  }
+  .filter-chip.active, .filter-chip:hover { border-color:var(--accent); color:var(--accent); background:rgba(0,229,160,.08); }
+
+  .big-table { font-size:13px; }
+  .big-table thead th { font-size:11px; padding:10px 12px; }
+  .big-table tbody td { padding:12px 12px; }
+
+  .route-tag { font-size:10px; color:var(--muted); }
+  .speed-val { font-family:'JetBrains Mono'; }
+
+  .action-btn {
+    padding:4px 10px; border-radius:6px; font-size:10px; font-weight:600;
+    border:1px solid var(--border); background:none; color:var(--muted); cursor:pointer;
+    transition:all .2s; margin-right:4px;
+  }
+  .action-btn:hover { border-color:var(--accent); color:var(--accent); }
+
+  .stats-top { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:20px; }
+  .stat-mini { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
+  .stat-mini-label { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; }
+  .stat-mini-val { font-family:'Bebas Neue'; font-size:32px; }
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="s-logo-icon">🚛</div>
+    <div class="s-logo-text">
+      <span class="s-name">TransportOps</span>
+      <span class="s-sub">v2.4.1</span>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle">‹</button>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Principal</div>
+    <a href="index.html" class="nav-item"><span class="nav-icon">⚡</span><span class="nav-label">Vue d'ensemble</span></a>
+    <a href="tournees.html" class="nav-item active"><span class="nav-icon">🗺️</span><span class="nav-label">Tournées</span><span class="nav-badge">6</span></a>
+    <a href="flotte.html" class="nav-item"><span class="nav-icon">🚗</span><span class="nav-label">Flotte</span></a>
+    <a href="incidents.html" class="nav-item"><span class="nav-icon">⚠️</span><span class="nav-label">Incidents</span><span class="nav-badge red">2</span></a>
+    <div class="nav-section-label">Analyse</div>
+    <a href="regions.html" class="nav-item"><span class="nav-icon">📍</span><span class="nav-label">Régions</span></a>
+    <a href="#" class="nav-item"><span class="nav-icon">📈</span><span class="nav-label">Performances</span></a>
+    <a href="#" class="nav-item"><span class="nav-icon">🌿</span><span class="nav-label">Écologie</span></a>
+    <div class="nav-section-label">Config</div>
+    <a href="#" class="nav-item"><span class="nav-icon">⚙️</span><span class="nav-label">Paramètres</span></a>
+    <a href="#" class="nav-item"><span class="nav-icon">👤</span><span class="nav-label">Mon compte</span></a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="live-dot-wrap"><div class="live-dot"></div> Données en direct</div>
+    <div class="sidebar-date" id="sidebarDate"></div>
+  </div>
+</aside>
+
+<main class="main-content" id="mainContent">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <div class="breadcrumb">
+        <span class="bc-root">TransportOps</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-current">Tournées</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="period-select">
+        <button class="period-btn active">Aujourd'hui</button>
+        <button class="period-btn">7 jours</button>
+        <button class="period-btn">30 jours</button>
+      </div>
+      <button class="icon-btn">🔔 <span class="notif-dot"></span></button>
+      <div class="avatar">MD</div>
+    </div>
+  </header>
+
+  <div class="page">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">Tournées</h2>
+        <p class="page-sub">Suivi temps réel de toutes les tournées actives</p>
+      </div>
+      <div class="page-header-actions">
+        <button class="btn-outline">📋 Exporter</button>
+        <button class="btn-primary">+ Nouvelle tournée</button>
+      </div>
+    </div>
+
+    <!-- MINI STATS -->
+    <div class="stats-top">
+      <div class="stat-mini"><div class="stat-mini-label">Total aujourd'hui</div><div class="stat-mini-val" style="color:var(--accent)">24</div></div>
+      <div class="stat-mini"><div class="stat-mini-label">En cours</div><div class="stat-mini-val" style="color:var(--accent3)">6</div></div>
+      <div class="stat-mini"><div class="stat-mini-label">Terminées</div><div class="stat-mini-val" style="color:var(--green)">16</div></div>
+      <div class="stat-mini"><div class="stat-mini-label">Problèmes</div><div class="stat-mini-val" style="color:var(--red)">2</div></div>
+    </div>
+
+    <!-- SEARCH + FILTERS -->
+    <div class="search-bar">
+      <input class="search-input" type="text" placeholder="🔍  Rechercher une tournée, un chauffeur…">
+      <div class="filter-group">
+        <button class="filter-chip active">Toutes</button>
+        <button class="filter-chip">En cours</button>
+        <button class="filter-chip">Retard</button>
+        <button class="filter-chip">Terminées</button>
+        <button class="filter-chip">Incidents</button>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="card">
+      <table class="data-table big-table">
+        <thead>
+          <tr>
+            <th>ID Tournée</th>
+            <th>Chauffeur</th>
+            <th>Véhicule</th>
+            <th>Région</th>
+            <th>Départ</th>
+            <th>ETA</th>
+            <th>Livraisons</th>
+            <th>Vitesse</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b class="mono">T-2841</b><br><span class="route-tag">Route principale</span></td>
+            <td><div class="driver-cell"><div class="driver-ava" style="background:#00e5a020;color:#00e5a0">MD</div><div><div>M. Dupont</div><div style="font-size:10px;color:var(--muted)">Licence A</div></div></div></td>
+            <td><span class="mono">PL-75-042</span></td>
+            <td>Île-de-France</td>
+            <td class="mono">08:00</td>
+            <td class="mono muted">Terminé</td>
+            <td><div class="progress-cell"><div class="pc-bar"><div style="width:100%;background:#00e5a0"></div></div><span class="mono" style="color:#00e5a0">18/18</span></div></td>
+            <td><span class="speed-val" style="color:var(--muted)">—</span></td>
+            <td><span class="pill pill-green">Terminée</span></td>
+            <td><button class="action-btn">Voir</button><button class="action-btn">📄</button></td>
+          </tr>
+          <tr>
+            <td><b class="mono">T-2842</b><br><span class="route-tag">Express</span></td>
+            <td><div class="driver-cell"><div class="driver-ava" style="background:#4d7cff20;color:#4d7cff">LB</div><div><div>L. Bernard</div><div style="font-size:10px;color:var(--muted)">Licence B</div></div></div></td>
+            <td><span class="mono">PL-69-118</span></td>
+            <td>Rhône-Alpes</td>
+            <td class="mono">09:30</td>
+            <td class="mono">16:30</td>
+            <td><div class="progress-cell"><div class="pc-bar"><div style="width:75%;background:#4d7cff"></div></div><span class="mono" style="color:#4d7cff">12/16</span></div></td>
+            <td><span class="speed-val" style="color:var(--green)">82 km/h</span></td>
+            <td><span class="pill pill-blue">En cours</span></td>
+            <td><button class="action-btn">Voir</button><button class="action-btn">📍</button></td>
+          </tr>
+          <tr>
+            <td><b class="mono">T-2843</b><br><span class="route-tag">Standard</span></td>
+            <td><div class="driver-cell"><div class="driver-ava" style="background:#ffd16620;color:#ffd166">PM</div><div><div>P. Martin</div><div style="font-size:10px;color:var(--muted)">Licence A</div></div></div></td>
+            <td><span class="mono">PL-13-055</span></td>
+            <td>PACA</td>
+            <td class="mono">07:15</td>
+            <td class="mono warn">18:15 (+1h)</td>
+            <td><div class="progress-cell"><div class="pc-bar"><div style="width:43%;background:#ffd166"></div></div><span class="mono" style="color:#ffd166">6/14</span></div></td>
+            <td><span class="speed-val" style="color:var(--warn)">54 km/h</span></td>
+            <td><span class="pill pill-yellow">Retard</span></td>
+            <td><button class="action-btn">Voir</button><button class="action-btn">⚠️</button></td>
+          </tr>
+          <tr>
+            <td><b class="mono">T-2844</b><br><span class="route-tag">Régionale</span></td>
+            <td><div class="driver-cell"><div class="driver-ava" style="background:#4d7cff20;color:#4d7cff">AL</div><div><div>A. Leroy</div><div style="font-size:10px;color:var(--muted)">Licence B</div></div></div></td>
+            <td><span class="mono">PL-29-201</span></td>
+            <td>Bretagne</td>
+            <td class="mono">10:00</td>
+            <td class="mono">17:45</td>
+            <td><div class="progress-cell"><div class="pc-bar"><div style="width:82%;background:#4d7cff"></div></div><span class="mono" style="color:#4d7cff">9/11</span></div></td>
+            <td><span class="speed-val" style="color:var(--green)">91 km/h</span></td>
+            <td><span class="pill pill-blue">En cours</span></td>
+            <td><button class="action-btn">Voir</button><button class="action-btn">📍</button></td>
+          </tr>
+          <tr>
+            <td><b class="mono">T-2845</b><br><span class="route-tag">Standard</span></td>
+            <td><div class="driver-cell"><div class="driver-ava" style="background:#ff475720;color:#ff4757">CM</div><div><div>C. Moreau</div><div style="font-size:10px;color:var(--muted)">Licence A</div></div></div></td>
+            <td><span class="mono">PL-76-008</span></td>
+            <td>Normandie</td>
+            <td class="mono">08:45</td>
+            <td class="mono err">—</td>
+            <td><div class="progress-cell"><div class="pc-bar"><div style="width:0%;background:#ff4757"></div></div><span class="mono" style="color:#ff4757">0/12</span></div></td>
+            <td><span class="speed-val" style="color:var(--red)">0 km/h</span></td>
+            <td><span class="pill pill-red">Bloquée</span></td>
+            <td><button class="action-btn">Voir</button><button class="action-btn">🚨</button></td>
+          </tr>
+          <tr>
+            <td><b class="mono">T-2846</b><br><span class="route-tag">Express</span></td>
+            <td><div class="driver-cell"><div class="driver-ava" style="background:#00e5a020;color:#00e5a0">JP</div><div><div>J. Petit</div><div style="font-size:10px;color:var(--muted)">Licence B</div></div></div></td>
+            <td><span class="mono">PL-67-344</span></td>
+            <td>Grand Est</td>
+            <td class="mono">09:00</td>
+            <td class="mono">17:00</td>
+            <td><div class="progress-cell"><div class="pc-bar"><div style="width:70%;background:#00e5a0"></div></div><span class="mono" style="color:#00e5a0">14/20</span></div></td>
+            <td><span class="speed-val" style="color:var(--green)">108 km/h</span></td>
+            <td><span class="pill pill-blue">En cours</span></td>
+            <td><button class="action-btn">Voir</button><button class="action-btn">📍</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

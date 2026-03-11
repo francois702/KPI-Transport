@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Régions — TransportOps</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .regions-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; margin-top:20px; }
+  .region-card {
+    background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px;
+    transition:transform .2s, border-color .2s; cursor:pointer;
+  }
+  .region-card:hover { transform:translateY(-2px); }
+  .rc-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  .rc-name { font-family:'Bebas Neue'; font-size:22px; letter-spacing:1px; }
+  .rc-perf { font-family:'Bebas Neue'; font-size:36px; }
+  .rc-stats { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:12px; }
+  .rc-stat { }
+  .rc-stat-label { font-size:9px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:3px; }
+  .rc-stat-val { font-family:'JetBrains Mono'; font-size:12px; font-weight:600; }
+  .rc-bar { margin-top:14px; }
+  .rc-bar-track { height:6px; background:var(--border); border-radius:6px; overflow:hidden; }
+  .rc-bar-fill { height:100%; border-radius:6px; }
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="s-logo-icon">🚛</div>
+    <div class="s-logo-text">
+      <span class="s-name">TransportOps</span>
+      <span class="s-sub">v2.4.1</span>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle">‹</button>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Principal</div>
+    <a href="index.html" class="nav-item"><span class="nav-icon">⚡</span><span class="nav-label">Vue d'ensemble</span></a>
+    <a href="tournees.html" class="nav-item"><span class="nav-icon">🗺️</span><span class="nav-label">Tournées</span><span class="nav-badge">6</span></a>
+    <a href="flotte.html" class="nav-item"><span class="nav-icon">🚗</span><span class="nav-label">Flotte</span></a>
+    <a href="incidents.html" class="nav-item"><span class="nav-icon">⚠️</span><span class="nav-label">Incidents</span><span class="nav-badge red">2</span></a>
+    <div class="nav-section-label">Analyse</div>
+    <a href="regions.html" class="nav-item active"><span class="nav-icon">📍</span><span class="nav-label">Régions</span></a>
+    <a href="#" class="nav-item"><span class="nav-icon">📈</span><span class="nav-label">Performances</span></a>
+    <a href="#" class="nav-item"><span class="nav-icon">🌿</span><span class="nav-label">Écologie</span></a>
+    <div class="nav-section-label">Config</div>
+    <a href="#" class="nav-item"><span class="nav-icon">⚙️</span><span class="nav-label">Paramètres</span></a>
+    <a href="#" class="nav-item"><span class="nav-icon">👤</span><span class="nav-label">Mon compte</span></a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="live-dot-wrap"><div class="live-dot"></div> Données en direct</div>
+    <div class="sidebar-date" id="sidebarDate"></div>
+  </div>
+</aside>
+
+<main class="main-content" id="mainContent">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <div class="breadcrumb">
+        <span class="bc-root">TransportOps</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-current">Régions</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="period-select">
+        <button class="period-btn active">30 jours</button>
+        <button class="period-btn">Trimestre</button>
+        <button class="period-btn">Année</button>
+      </div>
+      <button class="icon-btn">🔔<span class="notif-dot"></span></button>
+      <div class="avatar">MD</div>
+    </div>
+  </header>
+
+  <div class="page">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">Régions</h2>
+        <p class="page-sub">Performance opérationnelle par zone géographique</p>
+      </div>
+      <div class="page-header-actions">
+        <button class="btn-outline">📋 Rapport</button>
+      </div>
+    </div>
+
+    <div class="regions-grid">
+
+      <div class="region-card" style="border-color:rgba(0,229,160,.25)">
+        <div class="rc-head">
+          <div><div class="rc-name">📍 Île-de-France</div><span class="pill pill-green" style="margin-top:4px;display:inline-block">Excellent</span></div>
+          <div class="rc-perf" style="color:#00e5a0">98%</div>
+        </div>
+        <div class="rc-bar"><div class="rc-bar-track"><div class="rc-bar-fill" style="width:98%;background:#00e5a0"></div></div></div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-label">Tournées</div><div class="rc-stat-val">142</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Livraisons</div><div class="rc-stat-val">1 284</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Retards</div><div class="rc-stat-val" style="color:var(--green)">2</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Véhicules</div><div class="rc-stat-val">34</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Coût/km</div><div class="rc-stat-val">0.51€</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Délai moy.</div><div class="rc-stat-val" style="color:var(--green)">1h52</div></div>
+        </div>
+      </div>
+
+      <div class="region-card" style="border-color:rgba(0,229,160,.25)">
+        <div class="rc-head">
+          <div><div class="rc-name">📍 Grand Est</div><span class="pill pill-green" style="margin-top:4px;display:inline-block">Excellent</span></div>
+          <div class="rc-perf" style="color:#00e5a0">95%</div>
+        </div>
+        <div class="rc-bar"><div class="rc-bar-track"><div class="rc-bar-fill" style="width:95%;background:#00e5a0"></div></div></div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-label">Tournées</div><div class="rc-stat-val">88</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Livraisons</div><div class="rc-stat-val">792</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Retards</div><div class="rc-stat-val" style="color:var(--green)">4</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Véhicules</div><div class="rc-stat-val">22</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Coût/km</div><div class="rc-stat-val">0.44€</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Délai moy.</div><div class="rc-stat-val" style="color:var(--green)">2h05</div></div>
+        </div>
+      </div>
+
+      <div class="region-card" style="border-color:rgba(77,124,255,.25)">
+        <div class="rc-head">
+          <div><div class="rc-name">📍 Rhône-Alpes</div><span class="pill pill-blue" style="margin-top:4px;display:inline-block">Bon</span></div>
+          <div class="rc-perf" style="color:#4d7cff">91%</div>
+        </div>
+        <div class="rc-bar"><div class="rc-bar-track"><div class="rc-bar-fill" style="width:91%;background:#4d7cff"></div></div></div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-label">Tournées</div><div class="rc-stat-val">104</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Livraisons</div><div class="rc-stat-val">935</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Retards</div><div class="rc-stat-val" style="color:var(--warn)">9</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Véhicules</div><div class="rc-stat-val">26</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Coût/km</div><div class="rc-stat-val">0.47€</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Délai moy.</div><div class="rc-stat-val">2h18</div></div>
+        </div>
+      </div>
+
+      <div class="region-card" style="border-color:rgba(77,124,255,.25)">
+        <div class="rc-head">
+          <div><div class="rc-name">📍 Bretagne</div><span class="pill pill-blue" style="margin-top:4px;display:inline-block">Bon</span></div>
+          <div class="rc-perf" style="color:#4d7cff">88%</div>
+        </div>
+        <div class="rc-bar"><div class="rc-bar-track"><div class="rc-bar-fill" style="width:88%;background:#4d7cff"></div></div></div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-label">Tournées</div><div class="rc-stat-val">67</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Livraisons</div><div class="rc-stat-val">603</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Retards</div><div class="rc-stat-val" style="color:var(--warn)">8</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Véhicules</div><div class="rc-stat-val">18</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Coût/km</div><div class="rc-stat-val">0.49€</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Délai moy.</div><div class="rc-stat-val">2h34</div></div>
+        </div>
+      </div>
+
+      <div class="region-card" style="border-color:rgba(255,209,102,.25)">
+        <div class="rc-head">
+          <div><div class="rc-name">📍 PACA</div><span class="pill pill-yellow" style="margin-top:4px;display:inline-block">Moyen</span></div>
+          <div class="rc-perf" style="color:#ffd166">74%</div>
+        </div>
+        <div class="rc-bar"><div class="rc-bar-track"><div class="rc-bar-fill" style="width:74%;background:#ffd166"></div></div></div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-label">Tournées</div><div class="rc-stat-val">78</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Livraisons</div><div class="rc-stat-val">702</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Retards</div><div class="rc-stat-val" style="color:var(--red)">20</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Véhicules</div><div class="rc-stat-val">20</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Coût/km</div><div class="rc-stat-val" style="color:var(--warn)">0.56€</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Délai moy.</div><div class="rc-stat-val" style="color:var(--warn)">3h10</div></div>
+        </div>
+      </div>
+
+      <div class="region-card" style="border-color:rgba(255,71,87,.25)">
+        <div class="rc-head">
+          <div><div class="rc-name">📍 Normandie</div><span class="pill pill-red" style="margin-top:4px;display:inline-block">Critique</span></div>
+          <div class="rc-perf" style="color:#ff4757">52%</div>
+        </div>
+        <div class="rc-bar"><div class="rc-bar-track"><div class="rc-bar-fill" style="width:52%;background:#ff4757"></div></div></div>
+        <div class="rc-stats">
+          <div class="rc-stat"><div class="rc-stat-label">Tournées</div><div class="rc-stat-val">38</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Livraisons</div><div class="rc-stat-val">342</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Retards</div><div class="rc-stat-val" style="color:var(--red)">18</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Véhicules</div><div class="rc-stat-val">12</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Coût/km</div><div class="rc-stat-val" style="color:var(--red)">0.62€</div></div>
+          <div class="rc-stat"><div class="rc-stat-label">Délai moy.</div><div class="rc-stat-val" style="color:var(--red)">4h22</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

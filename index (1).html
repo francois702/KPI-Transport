@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TransportOps — Tableau de bord KPI</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="s-logo-icon">🚛</div>
+    <div class="s-logo-text">
+      <span class="s-name">TransportOps</span>
+      <span class="s-sub">v2.4.1</span>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle" title="Réduire">‹</button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Principal</div>
+    <a href="index.html" class="nav-item active">
+      <span class="nav-icon">⚡</span><span class="nav-label">Vue d'ensemble</span>
+    </a>
+    <a href="tournees.html" class="nav-item">
+      <span class="nav-icon">🗺️</span><span class="nav-label">Tournées</span>
+      <span class="nav-badge">6</span>
+    </a>
+    <a href="flotte.html" class="nav-item">
+      <span class="nav-icon">🚗</span><span class="nav-label">Flotte</span>
+    </a>
+    <a href="incidents.html" class="nav-item">
+      <span class="nav-icon">⚠️</span><span class="nav-label">Incidents</span>
+      <span class="nav-badge red">2</span>
+    </a>
+
+    <div class="nav-section-label">Analyse</div>
+    <a href="regions.html" class="nav-item">
+      <span class="nav-icon">📍</span><span class="nav-label">Régions</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">📈</span><span class="nav-label">Performances</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">🌿</span><span class="nav-label">Écologie</span>
+    </a>
+
+    <div class="nav-section-label">Config</div>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">⚙️</span><span class="nav-label">Paramètres</span>
+    </a>
+    <a href="#" class="nav-item">
+      <span class="nav-icon">👤</span><span class="nav-label">Mon compte</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="live-dot-wrap"><div class="live-dot"></div> Données en direct</div>
+    <div class="sidebar-date" id="sidebarDate"></div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main-content" id="mainContent">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <div class="breadcrumb">
+        <span class="bc-root">TransportOps</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-current">Vue d'ensemble</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="period-select">
+        <button class="period-btn active" data-period="today">Aujourd'hui</button>
+        <button class="period-btn" data-period="7d">7 jours</button>
+        <button class="period-btn" data-period="30d">30 jours</button>
+        <button class="period-btn" data-period="year">Année</button>
+      </div>
+      <button class="icon-btn" title="Notifications">🔔 <span class="notif-dot"></span></button>
+      <button class="icon-btn" title="Exporter">↓</button>
+      <div class="avatar">MD</div>
+    </div>
+  </header>
+
+  <!-- PAGE CONTENT -->
+  <div class="page">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">Vue d'ensemble</h2>
+        <p class="page-sub">Synthèse opérationnelle — <span id="fullDate"></span></p>
+      </div>
+      <div class="page-header-actions">
+        <button class="btn-outline">📋 Rapport PDF</button>
+        <button class="btn-primary">+ Nouvelle tournée</button>
+      </div>
+    </div>
+
+    <!-- ALERT BANNER -->
+    <div class="alert-banner">
+      <span class="alert-icon">⚠️</span>
+      <span class="alert-text"><b>Tournée T-2845</b> — Bloquée en Normandie suite à un accident sur l'A13. Réaffectation en cours.</span>
+      <button class="alert-close">✕</button>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="kpi-grid">
+      <div class="kpi-card accent-green">
+        <div class="kpi-bg-icon">✅</div>
+        <div class="kpi-top">
+          <span class="kpi-label">Taux de livraison</span>
+          <span class="kpi-tag tag-green">↑ +2.1%</span>
+        </div>
+        <div class="kpi-value">97<span class="kpi-unit">.4%</span></div>
+        <div class="kpi-bottom">
+          <span class="kpi-desc">Livraisons à l'heure</span>
+          <div class="kpi-spark">
+            <svg width="60" height="24" viewBox="0 0 60 24">
+              <polyline points="0,20 10,16 20,18 30,10 40,8 50,5 60,3" fill="none" stroke="#00e5a0" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-card accent-orange">
+        <div class="kpi-bg-icon">🚗</div>
+        <div class="kpi-top">
+          <span class="kpi-label">Véhicules actifs</span>
+          <span class="kpi-tag tag-orange">89% flotte</span>
+        </div>
+        <div class="kpi-value">142<span class="kpi-unit">/160</span></div>
+        <div class="kpi-bottom">
+          <span class="kpi-desc">En circulation actuellement</span>
+          <div class="kpi-spark">
+            <svg width="60" height="24" viewBox="0 0 60 24">
+              <polyline points="0,14 10,12 20,16 30,10 40,8 50,11 60,9" fill="none" stroke="#ff6b35" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-card accent-blue">
+        <div class="kpi-bg-icon">📦</div>
+        <div class="kpi-top">
+          <span class="kpi-label">Colis expédiés</span>
+          <span class="kpi-tag tag-blue">↑ +12%</span>
+        </div>
+        <div class="kpi-value">3 847<span class="kpi-unit"> ce mois</span></div>
+        <div class="kpi-bottom">
+          <span class="kpi-desc">Dont 214 aujourd'hui</span>
+          <div class="kpi-spark">
+            <svg width="60" height="24" viewBox="0 0 60 24">
+              <polyline points="0,22 10,18 20,15 30,12 40,9 50,6 60,4" fill="none" stroke="#4d7cff" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-card accent-yellow">
+        <div class="kpi-bg-icon">⚠️</div>
+        <div class="kpi-top">
+          <span class="kpi-label">Incidents signalés</span>
+          <span class="kpi-tag tag-red">↑ +3</span>
+        </div>
+        <div class="kpi-value">8<span class="kpi-unit"> total</span></div>
+        <div class="kpi-bottom">
+          <span class="kpi-desc">2 critiques en attente</span>
+          <div class="kpi-spark">
+            <svg width="60" height="24" viewBox="0 0 60 24">
+              <polyline points="0,18 10,16 20,14 30,16 40,10 50,12 60,8" fill="none" stroke="#ffd166" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-card accent-teal">
+        <div class="kpi-bg-icon">⏱️</div>
+        <div class="kpi-top">
+          <span class="kpi-label">Délai moyen</span>
+          <span class="kpi-tag tag-green">↓ -8min</span>
+        </div>
+        <div class="kpi-value">2h<span class="kpi-unit">14</span></div>
+        <div class="kpi-bottom">
+          <span class="kpi-desc">Livraison porte-à-porte</span>
+          <div class="kpi-spark">
+            <svg width="60" height="24" viewBox="0 0 60 24">
+              <polyline points="0,20 10,18 20,15 30,17 40,14 50,12 60,10" fill="none" stroke="#00cec9" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-card accent-purple">
+        <div class="kpi-bg-icon">💶</div>
+        <div class="kpi-top">
+          <span class="kpi-label">Coût / km</span>
+          <span class="kpi-tag tag-green">↓ -0.03€</span>
+        </div>
+        <div class="kpi-value">0.48<span class="kpi-unit">€</span></div>
+        <div class="kpi-bottom">
+          <span class="kpi-desc">Toutes charges comprises</span>
+          <div class="kpi-spark">
+            <svg width="60" height="24" viewBox="0 0 60 24">
+              <polyline points="0,8 10,10 20,12 30,10 40,8 50,7 60,6" fill="none" stroke="#a29bfe" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHARTS ROW -->
+    <div class="charts-row">
+
+      <!-- LINE CHART -->
+      <div class="card chart-card-main">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Livraisons — 30 derniers jours</div>
+            <div class="card-subtitle">Volume quotidien vs objectif mensuel</div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center;">
+            <div class="legend-line"><span style="background:#00e5a0"></span>Réel</div>
+            <div class="legend-line"><span style="background:#ff6b35;opacity:.6"></span>Objectif</div>
+          </div>
+        </div>
+        <svg class="line-svg" viewBox="0 0 700 180" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00e5a0" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#00e5a0" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Grid -->
+          <line x1="0" y1="150" x2="700" y2="150" stroke="#1e2330" stroke-width="1"/>
+          <line x1="0" y1="118" x2="700" y2="118" stroke="#1e2330" stroke-width="1"/>
+          <line x1="0" y1="86" x2="700" y2="86" stroke="#1e2330" stroke-width="1"/>
+          <line x1="0" y1="54" x2="700" y2="54" stroke="#1e2330" stroke-width="1"/>
+          <line x1="0" y1="22" x2="700" y2="22" stroke="#1e2330" stroke-width="1"/>
+          <!-- Y labels -->
+          <text x="4" y="154" class="chart-label">0</text>
+          <text x="4" y="122" class="chart-label">30</text>
+          <text x="4" y="90" class="chart-label">60</text>
+          <text x="4" y="58" class="chart-label">90</text>
+          <text x="4" y="26" class="chart-label">120</text>
+          <!-- Area -->
+          <path d="M28,110 L50,94 L72,100 L94,76 L116,68 L138,82 L160,62 L182,56 L204,70 L226,50 L248,60 L270,44 L292,52 L314,46 L336,56 L358,36 L380,42 L402,32 L424,38 L446,28 L468,35 L490,26 L512,32 L534,22 L556,28 L578,20 L600,24 L622,18 L644,22 L666,16 L688,12 L688,150 L28,150 Z"
+                fill="url(#areaGrad)"/>
+          <!-- Line -->
+          <path d="M28,110 L50,94 L72,100 L94,76 L116,68 L138,82 L160,62 L182,56 L204,70 L226,50 L248,60 L270,44 L292,52 L314,46 L336,56 L358,36 L380,42 L402,32 L424,38 L446,28 L468,35 L490,26 L512,32 L534,22 L556,28 L578,20 L600,24 L622,18 L644,22 L666,16 L688,12"
+                fill="none" stroke="#00e5a0" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Target -->
+          <line x1="28" y1="56" x2="688" y2="56" stroke="#ff6b35" stroke-dasharray="6,4" stroke-width="1.5" opacity=".7"/>
+          <!-- Today marker -->
+          <line x1="688" y1="12" x2="688" y2="150" stroke="#00e5a0" stroke-dasharray="3,3" stroke-width="1" opacity=".5"/>
+          <circle cx="688" cy="12" r="4" fill="#00e5a0"/>
+        </svg>
+        <div class="chart-x-labels">
+          <span>1 Mar</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>Auj.</span>
+        </div>
+      </div>
+
+      <!-- DONUT -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Types de transport</div>
+            <div class="card-subtitle">Répartition en volume</div>
+          </div>
+        </div>
+        <div class="donut-container">
+          <svg viewBox="0 0 130 130" width="130" height="130">
+            <circle cx="65" cy="65" r="48" fill="none" stroke="#1e2330" stroke-width="20"/>
+            <circle cx="65" cy="65" r="48" fill="none" stroke="#00e5a0" stroke-width="20"
+              stroke-dasharray="126.7 174.2" stroke-dashoffset="0" transform="rotate(-90 65 65)"/>
+            <circle cx="65" cy="65" r="48" fill="none" stroke="#4d7cff" stroke-width="20"
+              stroke-dasharray="75.4 225.5" stroke-dashoffset="-126.7" transform="rotate(-90 65 65)"/>
+            <circle cx="65" cy="65" r="48" fill="none" stroke="#ff6b35" stroke-width="20"
+              stroke-dasharray="54.3 246.7" stroke-dashoffset="-202.1" transform="rotate(-90 65 65)"/>
+            <circle cx="65" cy="65" r="48" fill="none" stroke="#ffd166" stroke-width="20"
+              stroke-dasharray="30.1 270.8" stroke-dashoffset="-256.4" transform="rotate(-90 65 65)"/>
+            <circle cx="65" cy="65" r="48" fill="none" stroke="#ff4757" stroke-width="20"
+              stroke-dasharray="15.1 285.9" stroke-dashoffset="-286.5" transform="rotate(-90 65 65)"/>
+            <text x="65" y="62" text-anchor="middle" font-family="'Bebas Neue'" font-size="22" fill="white">3847</text>
+            <text x="65" y="74" text-anchor="middle" font-family="'DM Sans'" font-size="8" fill="#5a6478">livraisons</text>
+          </svg>
+          <div class="donut-legend">
+            <div class="dl-item"><span class="dl-dot" style="background:#00e5a0"></span><span class="dl-name">Route</span><span class="dl-bar"><div style="width:42%;background:#00e5a0"></div></span><b style="color:#00e5a0">42%</b></div>
+            <div class="dl-item"><span class="dl-dot" style="background:#4d7cff"></span><span class="dl-name">Express</span><span class="dl-bar"><div style="width:25%;background:#4d7cff"></div></span><b style="color:#4d7cff">25%</b></div>
+            <div class="dl-item"><span class="dl-dot" style="background:#ff6b35"></span><span class="dl-name">Ferroviaire</span><span class="dl-bar"><div style="width:18%;background:#ff6b35"></div></span><b style="color:#ff6b35">18%</b></div>
+            <div class="dl-item"><span class="dl-dot" style="background:#ffd166"></span><span class="dl-name">Maritime</span><span class="dl-bar"><div style="width:10%;background:#ffd166"></div></span><b style="color:#ffd166">10%</b></div>
+            <div class="dl-item"><span class="dl-dot" style="background:#ff4757"></span><span class="dl-name">Aérien</span><span class="dl-bar"><div style="width:5%;background:#ff4757"></div></span><b style="color:#ff4757">5%</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM ROW -->
+    <div class="bottom-row">
+
+      <!-- TOURNEES TABLE -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Tournées en cours</div>
+            <div class="card-subtitle">Mise à jour il y a 2 min</div>
+          </div>
+          <a href="tournees.html" class="btn-link">Voir tout →</a>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Tournée</th>
+              <th>Chauffeur</th>
+              <th>Région</th>
+              <th>Avancement</th>
+              <th>ETA</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr onclick="window.location='tournees.html'">
+              <td><b class="mono">T-2841</b></td>
+              <td><div class="driver-cell"><div class="driver-ava" style="background:#00e5a020;color:#00e5a0">MD</div>M. Dupont</div></td>
+              <td>Île-de-France</td>
+              <td><div class="progress-cell"><div class="pc-bar"><div style="width:100%;background:#00e5a0"></div></div><span class="mono" style="color:#00e5a0">18/18</span></div></td>
+              <td class="mono muted">Terminé</td>
+              <td><span class="pill pill-green">Terminée</span></td>
+            </tr>
+            <tr onclick="window.location='tournees.html'">
+              <td><b class="mono">T-2842</b></td>
+              <td><div class="driver-cell"><div class="driver-ava" style="background:#4d7cff20;color:#4d7cff">LB</div>L. Bernard</div></td>
+              <td>Rhône-Alpes</td>
+              <td><div class="progress-cell"><div class="pc-bar"><div style="width:75%;background:#4d7cff"></div></div><span class="mono" style="color:#4d7cff">12/16</span></div></td>
+              <td class="mono">16:30</td>
+              <td><span class="pill pill-blue">En cours</span></td>
+            </tr>
+            <tr onclick="window.location='tournees.html'">
+              <td><b class="mono">T-2843</b></td>
+              <td><div class="driver-cell"><div class="driver-ava" style="background:#ffd16620;color:#ffd166">PM</div>P. Martin</div></td>
+              <td>PACA</td>
+              <td><div class="progress-cell"><div class="pc-bar"><div style="width:43%;background:#ffd166"></div></div><span class="mono" style="color:#ffd166">6/14</span></div></td>
+              <td class="mono warn">18:15 +1h</td>
+              <td><span class="pill pill-yellow">Retard</span></td>
+            </tr>
+            <tr onclick="window.location='tournees.html'">
+              <td><b class="mono">T-2844</b></td>
+              <td><div class="driver-cell"><div class="driver-ava" style="background:#4d7cff20;color:#4d7cff">AL</div>A. Leroy</div></td>
+              <td>Bretagne</td>
+              <td><div class="progress-cell"><div class="pc-bar"><div style="width:82%;background:#4d7cff"></div></div><span class="mono" style="color:#4d7cff">9/11</span></div></td>
+              <td class="mono">17:45</td>
+              <td><span class="pill pill-blue">En cours</span></td>
+            </tr>
+            <tr onclick="window.location='tournees.html'">
+              <td><b class="mono">T-2845</b></td>
+              <td><div class="driver-cell"><div class="driver-ava" style="background:#ff475720;color:#ff4757">CM</div>C. Moreau</div></td>
+              <td>Normandie</td>
+              <td><div class="progress-cell"><div class="pc-bar"><div style="width:0%;background:#ff4757"></div></div><span class="mono" style="color:#ff4757">0/12</span></div></td>
+              <td class="mono err">—</td>
+              <td><span class="pill pill-red">Bloquée</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="right-col">
+
+        <!-- GAUGE -->
+        <div class="card gauge-card">
+          <div class="card-header">
+            <div class="card-title">Taux de remplissage</div>
+          </div>
+          <div class="gauge-wrap">
+            <svg viewBox="0 0 180 110" width="180" height="110">
+              <defs>
+                <linearGradient id="gGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#4d7cff"/>
+                  <stop offset="100%" stop-color="#00e5a0"/>
+                </linearGradient>
+              </defs>
+              <path d="M15,95 A75,75 0 0,1 165,95" fill="none" stroke="#1e2330" stroke-width="16" stroke-linecap="round"/>
+              <path d="M15,95 A75,75 0 0,1 165,95" fill="none" stroke="url(#gGrad)" stroke-width="16"
+                stroke-linecap="round" stroke-dasharray="183 236" />
+              <line x1="90" y1="95" x2="90" y2="32" stroke="white" stroke-width="2.5" stroke-linecap="round"
+                transform="rotate(-46.8 90 95)" opacity=".9"/>
+              <circle cx="90" cy="95" r="6" fill="#111318" stroke="white" stroke-width="2"/>
+              <text x="13" y="112" font-size="9" fill="#5a6478" font-family="'DM Sans'">0%</text>
+              <text x="80" y="18" font-size="9" fill="#5a6478" font-family="'DM Sans'">50%</text>
+              <text x="152" y="112" font-size="9" fill="#5a6478" font-family="'DM Sans'">100%</text>
+            </svg>
+            <div class="gauge-center">
+              <span class="gauge-val">78%</span>
+              <span class="gauge-target">Objectif : 85%</span>
+            </div>
+          </div>
+          <div class="gauge-stats">
+            <div class="gs-row"><span>CO₂ émis</span><b class="warn">12.4 t</b></div>
+            <div class="gs-row"><span>km parcourus</span><b>48 290</b></div>
+            <div class="gs-row"><span>Carburant</span><b>18 432 L</b></div>
+          </div>
+        </div>
+
+        <!-- REGION BARS -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Performance / Région</div>
+            <a href="regions.html" class="btn-link">Détail →</a>
+          </div>
+          <div class="region-bars">
+            <div class="rb-item"><span class="rb-name">Île-de-France</span><div class="rb-track"><div class="rb-fill" style="width:98%;background:#00e5a0"></div></div><span class="rb-pct" style="color:#00e5a0">98%</span></div>
+            <div class="rb-item"><span class="rb-name">Grand Est</span><div class="rb-track"><div class="rb-fill" style="width:95%;background:#00e5a0"></div></div><span class="rb-pct" style="color:#00e5a0">95%</span></div>
+            <div class="rb-item"><span class="rb-name">Rhône-Alpes</span><div class="rb-track"><div class="rb-fill" style="width:91%;background:#4d7cff"></div></div><span class="rb-pct" style="color:#4d7cff">91%</span></div>
+            <div class="rb-item"><span class="rb-name">Bretagne</span><div class="rb-track"><div class="rb-fill" style="width:88%;background:#4d7cff"></div></div><span class="rb-pct" style="color:#4d7cff">88%</span></div>
+            <div class="rb-item"><span class="rb-name">Occitanie</span><div class="rb-track"><div class="rb-fill" style="width:83%;background:#ff6b35"></div></div><span class="rb-pct" style="color:#ff6b35">83%</span></div>
+            <div class="rb-item"><span class="rb-name">PACA</span><div class="rb-track"><div class="rb-fill" style="width:74%;background:#ffd166"></div></div><span class="rb-pct" style="color:#ffd166">74%</span></div>
+            <div class="rb-item"><span class="rb-name">Normandie</span><div class="rb-track"><div class="rb-fill" style="width:52%;background:#ff4757"></div></div><span class="rb-pct" style="color:#ff4757">52%</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /page -->
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
